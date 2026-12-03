@@ -1,0 +1,617 @@
+/* ==========================================================================
+   Autom8n — dark slate + blue theme
+   Palette matched to the Autom8n Linux Console (/static/style.css):
+     #0f172a bg · #1e293b surface · #334155 border
+     #3b82f6 primary · #60a5fa accent · #38bdf8 sky · #10b981 success
+   Loaded after Bootstrap, so these rules win without heavy !important use.
+   ========================================================================== */
+
+:root {
+  --a8n-bg: #0f172a;
+  --a8n-bg-deep: #0b1220;
+  --a8n-surface: #1e293b;
+  --a8n-surface-alt: #334155;
+  --a8n-border: #334155;
+  --a8n-text: #f8fafc;
+  --a8n-text-soft: #cbd5e1;
+  --a8n-muted: #94a3b8;
+  --a8n-primary: #3b82f6;
+  --a8n-primary-hover: #2563eb;
+  --a8n-accent: #60a5fa;
+  --a8n-sky: #38bdf8;
+  --a8n-success: #10b981;
+  --a8n-warning: #f59e0b;
+  --a8n-radius: 14px;
+  --a8n-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+  --a8n-shadow-lg: 0 20px 45px rgba(2, 6, 23, 0.6);
+}
+
+html {
+  background-color: var(--a8n-bg);
+}
+
+body {
+  font-family: "Source Sans Pro", var(--bs-font-sans-serif);
+  background-color: var(--a8n-bg);
+  color: var(--a8n-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.015em;
+  color: var(--a8n-text);
+}
+
+.text-muted {
+  color: var(--a8n-muted) !important;
+}
+
+a {
+  color: var(--a8n-accent);
+}
+
+a:hover,
+a:focus {
+  color: #93c5fd;
+}
+
+code,
+kbd {
+  background-color: var(--a8n-surface-alt);
+  color: var(--a8n-sky);
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation
+   -------------------------------------------------------------------------- */
+
+.navbar.fixed-top {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border-bottom: 1px solid var(--a8n-border);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  position: relative;
+  padding: 0.5rem 0.7rem !important;
+  font-size: 0.94rem;
+}
+
+.navbar-dark .navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.28rem;
+  height: 2px;
+  background: var(--a8n-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover::after,
+.navbar-dark .navbar-nav .nav-link:focus::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.btn-cta,
+.btn-ghost {
+  border-radius: 10px;
+  font-weight: 700;
+  padding: 0.8rem 1.6rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-cta {
+  background: linear-gradient(135deg, #60a5fa, var(--a8n-primary));
+  border: 1px solid var(--a8n-primary);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.35);
+}
+
+.btn-cta:hover,
+.btn-cta:focus {
+  color: #fff;
+  background: linear-gradient(135deg, var(--a8n-primary), var(--a8n-primary-hover));
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.45);
+}
+
+.btn-ghost {
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  color: var(--a8n-text);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus {
+  background: rgba(148, 163, 184, 0.18);
+  border-color: var(--a8n-accent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Plain Bootstrap buttons used on legacy pages */
+.btn-primary,
+.btn-primary:focus {
+  background-color: var(--a8n-primary);
+  border-color: var(--a8n-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--a8n-primary-hover);
+  border-color: var(--a8n-primary-hover);
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--a8n-text);
+  padding: clamp(7rem, 13vw, 9.5rem) 0 clamp(4rem, 8vw, 6rem);
+  background:
+    radial-gradient(900px 430px at 84% 6%, rgba(56, 189, 248, 0.18), transparent 65%),
+    radial-gradient(760px 420px at 4% 92%, rgba(59, 130, 246, 0.28), transparent 72%),
+    linear-gradient(160deg, #0f172a 0%, #111c33 48%, #0b1220 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 76%);
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 76%);
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #bfdbfe;
+}
+
+.hero-badge i {
+  color: var(--a8n-sky);
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 1.1rem 0 1.1rem;
+  color: #fff;
+  max-width: 20ch;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-title {
+    background: linear-gradient(180deg, #f8fafc 42%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.hero-sub {
+  font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+  line-height: 1.65;
+  color: var(--a8n-text-soft);
+  max-width: 46rem;
+  margin-bottom: 0;
+}
+
+.hero-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.85rem 0 2.1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .hero-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hero-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--a8n-text-soft);
+  font-size: 1.02rem;
+}
+
+.hero-list i {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.75rem;
+  margin-top: 2.75rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--a8n-text);
+}
+
+.hero-stats span {
+  font-size: 0.8rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--a8n-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Sections
+   -------------------------------------------------------------------------- */
+
+.section {
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--a8n-accent);
+  margin-bottom: 0.85rem;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+.lead-muted {
+  color: var(--a8n-muted);
+  font-size: 1.03rem;
+  line-height: 1.75;
+}
+
+#how-it-works.bg-light {
+  background-color: var(--a8n-bg-deep) !important;
+  border-top: 1px solid var(--a8n-surface);
+  border-bottom: 1px solid var(--a8n-surface);
+}
+
+/* --------------------------------------------------------------------------
+   Feature cards
+   -------------------------------------------------------------------------- */
+
+.feature-card {
+  height: 100%;
+  background: var(--a8n-surface);
+  border: 1px solid var(--a8n-border);
+  border-radius: var(--a8n-radius);
+  padding: 1.85rem;
+  box-shadow: var(--a8n-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow: var(--a8n-shadow-lg), 0 0 0 1px rgba(59, 130, 246, 0.25);
+}
+
+.feature-card .icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #fff;
+  margin-bottom: 1.15rem;
+  background: linear-gradient(140deg, var(--a8n-primary), #1d4ed8);
+  box-shadow: 0 8px 18px rgba(59, 130, 246, 0.35);
+}
+
+.feature-card .icon.is-alt {
+  background: linear-gradient(140deg, var(--a8n-sky), #0284c7);
+  box-shadow: 0 8px 18px rgba(56, 189, 248, 0.32);
+}
+
+.feature-card h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--a8n-muted);
+  font-size: 0.98rem;
+  line-height: 1.68;
+}
+
+/* Small square icon tiles used on the contact page */
+.feature.bg-primary {
+  background: linear-gradient(140deg, var(--a8n-primary), #1d4ed8) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 18px rgba(59, 130, 246, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Article / prose content
+   -------------------------------------------------------------------------- */
+
+.prose p {
+  color: var(--a8n-muted);
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+.prose h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.prose a {
+  color: var(--a8n-accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.4);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.prose a:hover,
+.prose a:focus {
+  color: #bfdbfe;
+  border-bottom-color: var(--a8n-primary);
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.check-list li {
+  display: flex;
+  gap: 0.65rem;
+  color: var(--a8n-muted);
+  font-size: 0.98rem;
+}
+
+.check-list i {
+  color: var(--a8n-success);
+  margin-top: 0.28rem;
+}
+
+/* --------------------------------------------------------------------------
+   Call to action band
+   -------------------------------------------------------------------------- */
+
+.cta-section {
+  padding: 0 0 clamp(3rem, 6vw, 4.5rem);
+}
+
+.cta-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  color: var(--a8n-text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  border: 1px solid var(--a8n-border);
+  background: linear-gradient(135deg, #1e293b 0%, #17233c 55%, #0b1220 100%);
+  box-shadow: var(--a8n-shadow-lg);
+}
+
+.cta-inner::after {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.3), transparent 70%);
+}
+
+.cta-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-inner h2 {
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.45rem;
+}
+
+.cta-inner p {
+  margin: 0;
+  color: var(--a8n-muted);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Bootstrap components on inner pages
+   -------------------------------------------------------------------------- */
+
+.accordion {
+  --bs-accordion-color: #f8fafc;
+  --bs-accordion-bg: #1e293b;
+  --bs-accordion-border-color: #334155;
+  --bs-accordion-btn-color: #f8fafc;
+  --bs-accordion-active-bg: rgba(59, 130, 246, 0.15);
+  --bs-accordion-active-color: #93c5fd;
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.3);
+}
+
+.accordion-item {
+  background-color: var(--a8n-surface);
+  border-color: var(--a8n-border) !important;
+}
+
+.accordion-button {
+  background-color: var(--a8n-surface);
+  color: var(--a8n-text);
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+}
+
+/* The expansion chevron is a dark SVG; flip it for the dark theme. */
+.accordion-button::after {
+  filter: invert(1) brightness(1.8);
+}
+
+.accordion-body {
+  color: var(--a8n-text-soft);
+  background-color: var(--a8n-surface);
+}
+
+.card.bg-light {
+  background-color: var(--a8n-surface) !important;
+  border: 1px solid var(--a8n-border) !important;
+  color: var(--a8n-text);
+}
+
+.link-dark {
+  color: var(--a8n-accent) !important;
+}
+
+.border {
+  border-color: var(--a8n-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+footer#footer {
+  border-top: 1px solid var(--a8n-border);
+}
+
+footer#footer a.text-white {
+  text-decoration: none;
+  font-size: 0.93rem;
+  opacity: 0.82;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+footer#footer a.text-white:hover,
+footer#footer a.text-white:focus {
+  opacity: 1;
+  color: var(--a8n-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Entrance animation
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-badge,
+  .hero-title,
+  .hero-sub,
+  .hero-list,
+  .hero-actions,
+  .hero-stats {
+    animation: a8n-rise 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  .hero-title { animation-delay: 0.06s; }
+  .hero-sub { animation-delay: 0.12s; }
+  .hero-list { animation-delay: 0.18s; }
+  .hero-actions { animation-delay: 0.24s; }
+  .hero-stats { animation-delay: 0.3s; }
+
+  @keyframes a8n-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
