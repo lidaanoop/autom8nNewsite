@@ -522,6 +522,8 @@ kbd {
   --bs-accordion-active-bg: rgba(59, 130, 246, 0.15);
   --bs-accordion-active-color: #93c5fd;
   --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.3);
+  --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23f8fafc'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2393c5fd'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
 }
 
 .accordion-item {
@@ -537,11 +539,6 @@ kbd {
 .accordion-button:not(.collapsed) {
   background-color: rgba(59, 130, 246, 0.15);
   color: #93c5fd;
-}
-
-/* The expansion chevron is a dark SVG; flip it for the dark theme. */
-.accordion-button::after {
-  filter: invert(1) brightness(1.8);
 }
 
 .accordion-body {
