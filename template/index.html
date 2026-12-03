@@ -1,7 +1,7 @@
 {% extends 'home.html' %}
 
 {% block title %}High Availability cPanel Cluster | Zero Downtime &amp; Active-Active Redundancy - AUTOM8N{% endblock %}
-{% block meta_description %}Managed high availability cPanel cluster with active-active redundancy, built-in DNS load balancer, high availability MySQL and zero downtime failover across multiple data centres.{% endblock %}
+{% block meta_description %}Managed high availability cPanel cluster with active-active redundancy, built-in DNS load balancer, high availability MySQL and zero downtime failover across multiple data centres, all managed from a built-in cluster control panel.{% endblock %}
 
 {% block body %}
 
@@ -83,6 +83,60 @@
             </section>
 
             <!-- test -->
+
+            <!-- USP: control panel -->
+            <section class="section" id="control-panel">
+                <div class="container px-5">
+                    <div class="row gx-5 align-items-center">
+                        <div class="col-lg-5">
+                            <span class="eyebrow">Our USP</span>
+                            <h2 class="section-title">The control panel is what sets us apart.</h2>
+                            <p class="lead-muted">Most high availability stacks are stitched together with shell scripts and spreadsheets. Autom8n puts the whole cluster inside a control panel you already know &mdash; configure nodes, watch replication and scale out without touching the command line.</p>
+                            <ul class="check-list mt-4">
+                                <li><i class="fa fa-check" aria-hidden="true"></i> Create and configure a cluster from a single screen</li>
+                                <li><i class="fa fa-check" aria-hidden="true"></i> Add or remove slave nodes at any time</li>
+                                <li><i class="fa fa-check" aria-hidden="true"></i> Live cluster status and file/database sync state</li>
+                                <li><i class="fa fa-check" aria-hidden="true"></i> Remote MySQL hosts prepared for replication</li>
+                                <li><i class="fa fa-check" aria-hidden="true"></i> PHP-FPM pools, package editor and resource limits</li>
+                            </ul>
+                            <div class="hero-actions mt-4">
+                                <a class="btn btn-cta" href="https://support.gnusys.net/order.php?step=1&productGroup=8">Get Started</a>
+                                <a class="btn btn-ghost" href="/faq">See how it works</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-7 mt-5 mt-lg-0">
+                            <figure class="shot">
+                                <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                                <img src="{{ url_for('static', filename='images/cluster_setup.png') }}"
+                                     alt="Autom8n control panel showing the Setup Cluster screen with master node FQDN, main IP and database IP fields"
+                                     width="854" height="591" loading="lazy" decoding="async">
+                                <figcaption>Setup Cluster &mdash; point Autom8n at a master and slave node and save</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="row gx-4 gy-4 mt-4 mt-lg-5">
+                        <div class="col-md-6">
+                            <figure class="shot">
+                                <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                                <img src="{{ url_for('static', filename='images/additional_slave.png') }}"
+                                     alt="Autom8n control panel showing the Add Slave screen used to scale a cPanel cluster horizontally"
+                                     width="909" height="514" loading="lazy" decoding="async">
+                                <figcaption>Add Slave &mdash; scale the cluster out, one node at a time</figcaption>
+                            </figure>
+                        </div>
+                        <div class="col-md-6">
+                            <figure class="shot">
+                                <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                                <img src="{{ url_for('static', filename='images/mysqlaccess.png') }}"
+                                     alt="cPanel Additional MySQL Access Hosts screen listing cluster node IP addresses for database replication"
+                                     width="1333" height="458" loading="lazy" decoding="async">
+                                <figcaption>MySQL access hosts &mdash; replication access handled for every account</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <!-- How it works -->
             <section class="section bg-light" id="how-it-works">

@@ -401,6 +401,65 @@ kbd {
 }
 
 /* --------------------------------------------------------------------------
+   Product screenshots (control panel showcase)
+   -------------------------------------------------------------------------- */
+
+.shot {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--a8n-border);
+  border-radius: var(--a8n-radius);
+  background: var(--a8n-surface);
+  box-shadow: var(--a8n-shadow-lg);
+}
+
+.shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  background: #0b1220;
+  border-bottom: 1px solid var(--a8n-border);
+}
+
+.shot-bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #475569;
+}
+
+.shot-bar span:nth-child(1) { background: #ef4444; }
+.shot-bar span:nth-child(2) { background: #f59e0b; }
+.shot-bar span:nth-child(3) { background: #10b981; }
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b1220;
+  transition: transform 0.45s ease;
+}
+
+.shot:hover img {
+  transform: scale(1.015);
+}
+
+.shot figcaption {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--a8n-border);
+  background: var(--a8n-surface);
+  color: var(--a8n-muted);
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot img { transition: none; }
+  .shot:hover img { transform: none; }
+}
+
+/* --------------------------------------------------------------------------
    Article / prose content
    -------------------------------------------------------------------------- */
 
