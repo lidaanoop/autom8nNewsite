@@ -75,9 +75,20 @@ kbd {
 }
 
 .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.04em;
+}
+
+/* Rendered from the 513x251 source so it stays sharp on HiDPI screens. */
+.navbar-brand .brand-logo {
+  height: 26px;
+  width: auto;
+  max-width: none;
+  flex: none;
 }
 
 .navbar-dark .navbar-nav .nav-link {
