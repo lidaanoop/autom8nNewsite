@@ -404,6 +404,114 @@ kbd {
   line-height: 1.68;
 }
 
+/* Illustrated artwork header inside a feature card */
+.feature-card .card-art {
+  margin: -1.85rem -1.85rem 1.35rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--a8n-border);
+  border-radius: var(--a8n-radius) var(--a8n-radius) 0 0;
+  background:
+    radial-gradient(120% 90% at 80% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+    linear-gradient(160deg, #0b1220, #16233c);
+}
+
+.feature-card .card-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Hero carousel
+   -------------------------------------------------------------------------- */
+
+.hero-slider {
+  position: relative;
+}
+
+.hs-viewport {
+  position: relative;
+  height: clamp(210px, 30vw, 320px);
+  background: #0b1220;
+}
+
+.hs-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease;
+}
+
+.hs-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hs-slide img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  object-position: center top;
+  background: #0b1220;
+}
+
+/* The showcase zoom does not apply to carousel slides */
+.hero-slider:hover img {
+  transform: none;
+}
+
+.hs-slide figcaption {
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--a8n-border);
+  background: var(--a8n-surface);
+  color: var(--a8n-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.hs-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  background: var(--a8n-surface);
+}
+
+.hs-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #475569;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hs-dot:hover {
+  background: #64748b;
+}
+
+.hs-dot.is-active {
+  background: var(--a8n-primary);
+  transform: scale(1.35);
+}
+
+.hs-dot:focus-visible {
+  outline: 2px solid var(--a8n-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-slide { transition: none; }
+  .hs-dot { transition: none; }
+}
+
 /* Small square icon tiles used on the contact page */
 .feature.bg-primary {
   background: linear-gradient(140deg, var(--a8n-primary), #1d4ed8) !important;

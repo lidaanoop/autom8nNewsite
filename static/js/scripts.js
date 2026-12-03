@@ -27,6 +27,64 @@ function topFunction() {
 }
 
 
+// Hero control-panel carousel (vanilla JS, no framework dependency)
+(function () {
+  var root = document.querySelector('.hero-slider');
+  if (!root) return;
+
+  var slides = Array.prototype.slice.call(root.querySelectorAll('.hs-slide'));
+  var dots = Array.prototype.slice.call(root.querySelectorAll('.hs-dot'));
+  var interval = parseInt(root.getAttribute('data-autoplay'), 10) || 0;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var index = 0;
+  var timer = null;
+
+  if (!slides.length) return;
+
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach(function (slide, i) {
+      var active = i === index;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+    });
+    dots.forEach(function (dot, i) {
+      var active = i === index;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function start() {
+    if (!interval || reduceMotion) return;
+    stop();
+    timer = setInterval(function () { show(index + 1); }, interval);
+  }
+
+  dots.forEach(function (dot, i) {
+    dot.addEventListener('click', function () {
+      show(i);
+      start();
+    });
+  });
+
+  // Pause while hovered or focused so the panel can be read
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', start);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { stop(); } else { start(); }
+  });
+
+  start();
+})();
+
+
 
 
 

@@ -9,8 +9,8 @@
             <!-- Hero -->
             <header class="hero">
                 <div class="container px-5">
-                    <div class="row">
-                        <div class="col-xl-10">
+                    <div class="row gx-5 align-items-center">
+                        <div class="col-lg-6">
                             <span class="hero-badge"><i class="fa fa-check-circle" aria-hidden="true"></i> Fully managed &middot; 24x7 monitoring</span>
                             <h1 class="hero-title">High Available Web Cluster Control Panel</h1>
                             <p class="hero-sub">Run your hosting on an active-active cPanel cluster that keeps serving traffic through reboots, hardware failures and data centre outages &mdash; with a built-in DNS load balancer.</p>
@@ -33,6 +33,39 @@
                                 <div><strong>24x7</strong><span>Managed support</span></div>
                             </div>
                         </div>
+
+                        <div class="col-lg-6 mt-5 mt-lg-0">
+                            <div class="hero-slider shot" data-autoplay="6000" aria-roledescription="carousel" aria-label="Autom8n control panel screenshots">
+                                <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+
+                                <div class="hs-viewport">
+                                    <figure class="hs-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                                        <img src="{{ url_for('static', filename='images/cluster_setup.png') }}"
+                                             alt="Autom8n control panel Setup Cluster screen with master node FQDN, main IP and database IP fields"
+                                             width="854" height="591" decoding="async">
+                                        <figcaption>Setup Cluster &mdash; master and slave nodes in one screen</figcaption>
+                                    </figure>
+                                    <figure class="hs-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+                                        <img src="{{ url_for('static', filename='images/additional_slave.png') }}"
+                                             alt="Autom8n control panel Add Slave screen for scaling a cPanel cluster horizontally"
+                                             width="909" height="514" loading="lazy" decoding="async">
+                                        <figcaption>Add Slave &mdash; scale out with no downtime</figcaption>
+                                    </figure>
+                                    <figure class="hs-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+                                        <img src="{{ url_for('static', filename='images/mysqlaccess.png') }}"
+                                             alt="cPanel Additional MySQL Access Hosts screen listing cluster node IPs for database replication"
+                                             width="1333" height="458" loading="lazy" decoding="async">
+                                        <figcaption>MySQL access hosts &mdash; replication ready</figcaption>
+                                    </figure>
+                                </div>
+
+                                <div class="hs-dots" role="tablist" aria-label="Choose slide">
+                                    <button type="button" class="hs-dot is-active" role="tab" aria-selected="true" aria-label="Show Setup Cluster screenshot"></button>
+                                    <button type="button" class="hs-dot" role="tab" aria-selected="false" aria-label="Show Add Slave screenshot"></button>
+                                    <button type="button" class="hs-dot" role="tab" aria-selected="false" aria-label="Show MySQL access hosts screenshot"></button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -50,28 +83,83 @@
                             <div class="row gx-4 gy-4">
                                 <div class="col-md-6">
                                     <div class="feature-card">
-                                        <div class="icon"><i class="bi bi-collection" aria-hidden="true"></i></div>
+                                        <div class="card-art">
+                                            <svg viewBox="0 0 320 140" role="presentation" focusable="false">
+                                                <g fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round">
+                                                    <circle cx="160" cy="28" r="15" fill="rgba(59,130,246,.14)"/>
+                                                    <path d="M160 43v20"/>
+                                                    <path d="M160 63H78v15"/>
+                                                    <path d="M160 63h82v15"/>
+                                                </g>
+                                                <g fill="none" stroke="#3b82f6" stroke-width="2">
+                                                    <rect x="40" y="78" width="76" height="34" rx="6" fill="#0f172a"/>
+                                                    <rect x="204" y="78" width="76" height="34" rx="6" fill="#0f172a"/>
+                                                </g>
+                                                <g stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round">
+                                                    <path d="M54 89h30"/><path d="M54 97h18"/>
+                                                    <path d="M218 89h30"/><path d="M218 97h18"/>
+                                                </g>
+                                                <path d="M116 95h88" stroke="#10b981" stroke-width="2" stroke-dasharray="4 5"/>
+                                            </svg>
+                                        </div>
                                         <h3>Practical and easy</h3>
                                         <p>Autom8n cPanel clustering does not require costly hardware or software. The fully automated setup can be easily done on two different virtual machines or dedicated hardware.</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="feature-card">
-                                        <div class="icon is-alt"><i class="bi bi-globe2" aria-hidden="true"></i></div>
+                                        <div class="card-art">
+                                            <svg viewBox="0 0 320 140" role="presentation" focusable="false">
+                                                <g fill="none" stroke="#60a5fa" stroke-width="2">
+                                                    <circle cx="160" cy="70" r="45"/>
+                                                    <ellipse cx="160" cy="70" rx="19" ry="45"/>
+                                                    <path d="M115 70h90"/>
+                                                    <path d="M121 45h78"/>
+                                                    <path d="M121 95h78"/>
+                                                </g>
+                                                <path d="M128 45c30-12 62 0 70 12" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 5"/>
+                                                <g fill="#38bdf8">
+                                                    <circle cx="128" cy="45" r="5"/>
+                                                    <circle cx="198" cy="57" r="5"/>
+                                                    <circle cx="150" cy="95" r="5"/>
+                                                </g>
+                                            </svg>
+                                        </div>
                                         <h3>Multi data center support</h3>
                                         <p>Autom8n cPanel cluster nodes can be set up across multiple data centers and provide the best availability. Inter node communication is secure and encrypted.</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="feature-card">
-                                        <div class="icon"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+                                        <div class="card-art">
+                                            <svg viewBox="0 0 320 140" role="presentation" focusable="false">
+                                                <path d="M160 18l46 16v34c0 27-21 44-46 51-25-7-46-24-46-51V34z" fill="rgba(59,130,246,.12)" stroke="#60a5fa" stroke-width="2"/>
+                                                <polyline points="120,72 141,72 150,56 162,90 174,66 184,72 200,72" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+                                            </svg>
+                                        </div>
                                         <h3>Fully managed solution</h3>
                                         <p>With 24x7 monitoring and on-call support. We will ensure that you are covered in all emergencies. Autom8n software plans are all fully managed, including installation.</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="feature-card">
-                                        <div class="icon is-alt"><i class="bi bi-stack" aria-hidden="true"></i></div>
+                                        <div class="card-art">
+                                            <svg viewBox="0 0 320 140" role="presentation" focusable="false">
+                                                <g fill="#0f172a" stroke="#3b82f6" stroke-width="2">
+                                                    <rect x="96" y="28" width="128" height="26" rx="6"/>
+                                                    <rect x="88" y="60" width="144" height="26" rx="6"/>
+                                                    <rect x="80" y="92" width="160" height="26" rx="6"/>
+                                                </g>
+                                                <g fill="#38bdf8">
+                                                    <circle cx="112" cy="41" r="4"/>
+                                                    <circle cx="104" cy="73" r="4"/>
+                                                    <circle cx="96" cy="105" r="4"/>
+                                                </g>
+                                                <g stroke="#475569" stroke-width="2" stroke-linecap="round">
+                                                    <path d="M128 41h62"/><path d="M120 73h74"/><path d="M112 105h86"/>
+                                                </g>
+                                            </svg>
+                                        </div>
                                         <h3>Extending cPanel</h3>
                                         <p>Apart from high availability and scalability to the cPanel web stack, Autom8n integrates the Nginx webserver, Borg backup and Netdata monitoring for the best hosting experience.</p>
                                     </div>
