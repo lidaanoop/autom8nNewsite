@@ -753,6 +753,34 @@ footer#footer a.text-white {
   transition: opacity 0.2s ease, color 0.2s ease;
 }
 
+/* Last line of the page: footer links justified edge to edge */
+footer#footer .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem 1.5rem;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Equal slots keep the line justified and the wrapped row balanced */
+footer#footer .footer-links a {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 0.15rem 0;
+}
+
+@media (max-width: 575.98px) {
+  footer#footer .footer-links {
+    justify-content: flex-start;
+  }
+
+  footer#footer .footer-links a {
+    flex: 0 1 auto;
+    text-align: left;
+  }
+}
+
 footer#footer a.text-white:hover,
 footer#footer a.text-white:focus {
   opacity: 1;
