@@ -1,11 +1,66 @@
 {% extends 'home.html' %}
+
+{% block title %}cPanel Cluster FAQ | Requirements, Failover &amp; Load Balancing - AUTOM8N{% endblock %}
+{% block meta_description %}Answers on Autom8n high availability cPanel clusters: supported operating systems, MySQL master-master replication, DNS load balancing topologies, zero downtime failover and managed plans.{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the system requirements for an Autom8n cPanel cluster?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Supported operating systems are CentOS 7, CloudLinux 7, AlmaLinux 8 and CloudLinux 8. The master node runs cPanel full version, the slave node runs cPanel DNS only, and MariaDB 10.x is the supported database."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the Autom8n cPanel cluster work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The cluster has three components: two-way file synchronisation using Unison, two-way database synchronisation using MySQL master-master replication, and configuration synchronisation using csync2. Autom8n creates replicas of the web application across servers that act active-active, and traffic fails over to an available node when a replica is down."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are only managed plans offered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Setting up a cluster is more involved than a standalone server and has a steep learning curve, so Autom8n only provides fully managed services including installation, plus 24x7 monitoring of cluster components and replication status."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which DNS load balancing topologies are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Autom8n supports Round Robin DNS load balancing, which creates multiple A records on the existing BIND or PowerDNS service and is compatible with cPanel DNS clustering, and Geo DNS load balancing using GDNSD for geographic load balancing with server side failover."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use an external load balancer with the cluster?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. An external load balancer can be used, but Autom8n does not configure it, so that configuration must be done manually."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block body %}
             <!-- Page Content-->
             <section class="py-5">
                 <div class="container px-5 my-5">
                     <div class="text-center mb-5">
                         <h1 class="fw-bolder">Frequently Asked Questions</h1>
-                        <p class="lead fw-normal text-muted mb-0">How can we help you?</p>
+                        <p class="lead fw-normal text-muted mb-0">Everything you need to know about the Autom8n high availability cPanel cluster.</p>
                     </div>
                     <div class="row gx-5">
                         <div class="col-xl-8">
@@ -144,10 +199,10 @@
                                             <p class="text-muted mb-4">
                                                 Contact us at
                                                 <br />
-                                                <a href="#!">ops@gnusys.net</a>
+                                                <a href="mailto:ops@gnusys.net">ops@gnusys.net</a>
                                             </p>
                                             <div class="h6 fw-bolder">Follow us</div>
-                                            <a class="fs-5 px-2 link-dark" href="https://twitter.com/gnusys"><i class="bi-twitter"></i></a>
+                                            <a class="fs-5 px-2 link-dark" href="https://twitter.com/gnusys" rel="noopener" aria-label="Autom8n on Twitter"><i class="fa fa-twitter"></i></a>
 
                                         </div>
                                     </div>

@@ -1,4 +1,8 @@
 {% extends 'home.html' %}
+
+{% block title %}High Availability cPanel Cluster | Zero Downtime &amp; Active-Active Redundancy - AUTOM8N{% endblock %}
+{% block meta_description %}Managed high availability cPanel cluster with active-active redundancy, built-in DNS load balancer, high availability MySQL and zero downtime failover across multiple data centres.{% endblock %}
+
 {% block body %}
 
 
@@ -8,12 +12,12 @@
                     <div class="row gx-5 align-items-center justify-content-center">
 
                             <div class="my-5 text-center text-xl-start" >
-                                <h1 class="display-5 fw-bolder text-white mb-2">Managed High Available cPanel web cluster</h1>
+                                <h1 class="display-5 fw-bolder text-white mb-2">Managed High Availability cPanel Web Cluster</h1>
 
 
-                                    <p class="lead fw-normal text-white-50 mb-4"><i class="fa fa-bullhorn" aria-hidden="true" style="font-size:15px;color: #ff780b;"></i>&nbsp Inbuilt DNS loadbalancer</p>
+                                    <p class="lead fw-normal text-white-50 mb-4"><i class="fa fa-bullhorn" aria-hidden="true" style="font-size:15px;color: #ff780b;"></i>&nbsp Built-in DNS load balancer</p>
                                     <p class="lead fw-normal text-white-50 mb-4"><i class="fa fa-bullhorn" aria-hidden="true" style="font-size:15px;color: #ff780b;"></i>&nbsp Zero downtime cPanel server</p>
-                                    <p class="lead fw-normal text-white-50 mb-4"><i class="fa fa-bullhorn" aria-hidden="true" style="font-size:15px;color: #ff780b;"></i>&nbsp High available Web Stack and MySQL</p>
+                                    <p class="lead fw-normal text-white-50 mb-4"><i class="fa fa-bullhorn" aria-hidden="true" style="font-size:15px;color: #ff780b;"></i>&nbsp High availability web stack and MySQL</p>
 
 
 
@@ -64,6 +68,21 @@
 
             <!-- test -->
 
+            <!-- SEO content section -->
+            <section class="py-5 bg-light" id="how-it-works">
+                <div class="container px-5 my-5">
+                    <div class="row gx-5">
+                        <div class="col-lg-8">
+                            <h2 class="fw-bolder mb-3">Why choose an active-active cPanel cluster?</h2>
+                            <p>A single cPanel server is a single point of failure: hardware faults, kernel updates or a failed MySQL instance take every hosted website offline. Autom8n turns two or more cPanel servers into an active-active cluster, so that traffic keeps flowing to a healthy node even while one server is rebooting, patching or being replaced.</p>
+                            <p>Every Autom8n cluster combines three replication layers &mdash; two-way file synchronisation with Unison, MySQL master-master replication, and cPanel configuration synchronisation with csync2. Combined with the built-in DNS load balancer or an external HTTP load balancer, this delivers automatic failover, horizontal scalability and true disaster recovery for cPanel hosting.</p>
+                            <h3 class="h5 fw-bolder mt-4">Built for hosting providers and growing businesses</h3>
+                            <p>Clusters can span multiple data centres, with encrypted inter-node communication, Nginx in front of Apache for faster static delivery, Borg backups for point-in-time recovery and Netdata monitoring for real-time visibility. Everything is installed, tuned and monitored 24x7 by our team, so you get high availability cPanel hosting without the operational overhead.</p>
+                            <p class="mb-0">Ready to remove downtime from your hosting stack? <a href="/faq">Read the cluster FAQ</a>, learn how <a href="/autom8redis">Autom8Redis</a> adds a private Redis cache for every cPanel user, or <a href="/contactus">contact our team</a> to plan your cluster.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <!-- Testimonial section-->
 
@@ -171,5 +190,5 @@
             </div>
             </section> -->
 
-
+            </main>
         {% endblock %}

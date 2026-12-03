@@ -3,25 +3,49 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="High available cPanel cluster and active-active redundancy for cPanel. High available mysql for cPanel.cPanel loadbalancer. Disaster recovery for cPanel and zero downtime cPanel." />
-        <meta name="author" content="" />
-        <title>AUTOM8N - cPanel-active-active redundancy, high availability </title>
+
+        <!-- Primary SEO -->
+        <title>{% block title %}AUTOM8N | High Availability cPanel Cluster &amp; Active-Active Redundancy{% endblock %}</title>
+        <meta name="description" content="{% block meta_description %}Autom8n provides fully managed high availability cPanel clusters with active-active redundancy, DNS load balancing, zero downtime failover and high availability MySQL.{% endblock %}" />
+        <meta name="keywords" content="cPanel cluster, high availability cPanel, cPanel active-active redundancy, cPanel load balancer, zero downtime cPanel, disaster recovery cPanel, MySQL master master replication, Autom8Redis, cPanel hosting" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <meta name="author" content="Autom8n" />
+        <link rel="canonical" href="{{ canonical_url }}" />
+
+        <!-- Open Graph -->
+        <meta property="og:site_name" content="AUTOM8N" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:title" content="{{ self.title() }}" />
+        <meta property="og:description" content="{{ self.meta_description() }}" />
+        <meta property="og:url" content="{{ canonical_url }}" />
+        <meta property="og:image" content="{% block og_image %}{{ site_url }}{{ url_for('static', filename='images/bgimg2.png') }}{% endblock %}" />
+        <meta property="og:image:alt" content="Autom8n high availability cPanel cluster architecture" />
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@gnusys" />
+        <meta name="twitter:title" content="{{ self.title() }}" />
+        <meta name="twitter:description" content="{{ self.meta_description() }}" />
+        <meta name="twitter:image" content="{% block twitter_image %}{{ self.og_image() }}{% endblock %}" />
+
         <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='css/styles.css') }}">
-        <!-- <link href="css/styles.css" rel="stylesheet" /> -->
-
-
-        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+        <link rel="icon" type="image/x-icon" href="{{ url_for('static',filename='images/favicon_package_v0.16/favicon.ico') }}">
         <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static',filename='images/favicon_package_v0.16/favicon-32x32.png') }}">
         <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static',filename='images/favicon_package_v0.16/favicon-16x16.png') }}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static',filename='images/favicon_package_v0.16/apple-touch-icon.png') }}">
         <link rel="manifest" href="{{ url_for('static',filename='images/favicon_package_v0.16/site.webmanifest') }}">
         <link rel="mask-icon" href="{{ url_for('static',filename='images/favicon_package_v0.16/safari-pinned-tab.svg') }}" color="#5bbad5">
         <meta name="msapplication-TileColor" content="#da532c">
         <meta name="theme-color" content="#ffffff">
+
         <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='css/styles.css') }}">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 
 
         <!-- Bootstrap icons-->
@@ -44,25 +68,66 @@
           padding: 15px;
           border-radius: 4px;
         }
+        #skip-to-content {
+          position: absolute;
+          left: -9999px;
+          top: 0;
+          z-index: 1000;
+          background: #ff780b;
+          color: #fff;
+          padding: 10px 16px;
+        }
+        #skip-to-content:focus {
+          left: 0;
+        }
         </style>
+
+        <!-- Structured data: Organization -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Autom8n",
+          "alternateName": "AUTOM8N",
+          "url": "{{ site_url }}/",
+          "logo": "{{ site_url }}{{ url_for('static', filename='images/xtendweb_white3.png') }}",
+          "description": "Autom8n provides fully managed high availability cPanel clusters with active-active redundancy, DNS load balancing and zero downtime failover.",
+          "email": "ops@gnusys.net",
+          "telephone": "+91-9846364007",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "BSNL Tele Exchange Building, Gandhi Nagar",
+            "addressLocality": "Kochi",
+            "addressRegion": "Kerala",
+            "postalCode": "682017",
+            "addressCountry": "IN"
+          },
+          "sameAs": [
+            "https://github.com/AnoopAlias/AUTOM8N",
+            "https://twitter.com/gnusys"
+          ]
+        }
+        </script>
+        {% block head_extra %}{% endblock %}
     </head>
     <body class="d-flex flex-column h-100">
-        <main class="flex-shrink-0">
+        <a id="skip-to-content" href="#main-content">Skip to main content</a>
+        <main class="flex-shrink-0" id="main-content">
             <!-- Navigation-->
-            <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" aria-label="Main navigation">
                 <div class="container px-5">
-                    <a class="navbar-brand" href="/"><img style="margin-bottom: 7px;" src="{{ url_for('static', filename='images/xtendweb_white3.png') }}">&nbsp A U T O M 8 N . C O M</a>
+                    <a class="navbar-brand" href="/"><img style="margin-bottom: 7px;" src="{{ url_for('static', filename='images/xtendweb_white3.png') }}" alt="Autom8n logo" width="32" height="32">&nbsp A U T O M 8 N . C O M</a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                             <li class="nav-item"><a class="nav-link" style="color: #fff;" href="/"><strong>Home</strong></a></li>
-                            <li class="nav-item"><a class="nav-link" style="color: #fff;" href="https://support.gnusys.net/order.php?step=1&productGroup=8"><strong>Plans</strong></a></li>
-                            <li class="nav-item"><a class="nav-link" style="color: #fff;" href="https://github.com/AnoopAlias/AUTOM8N"><strong>Open Source</strong></a></li>
+                            <li class="nav-item"><a class="nav-link" style="color: #fff;" href="https://support.gnusys.net/order.php?step=1&productGroup=8" rel="noopener"><strong>Plans</strong></a></li>
+                            <li class="nav-item"><a class="nav-link" style="color: #fff;" href="https://github.com/AnoopAlias/AUTOM8N" rel="noopener"><strong>Open Source</strong></a></li>
                             <li class="nav-item"><a class="nav-link" style="color: #fff;" href="/autom8redis"><strong>Autom8Redis</strong></a></li>
-                            <li class="nav-item"><a class="nav-link" style="color: #fff;" href="https://support.gnusys.net/"><strong>Helpdesk</strong></a></li>
+                            <li class="nav-item"><a class="nav-link" style="color: #fff;" href="https://support.gnusys.net/" rel="noopener"><strong>Helpdesk</strong></a></li>
                             <li class="nav-item"><a class="nav-link" style="color: #fff;" href="/faq"><strong>FAQ</strong></a></li>
-                            <li class="nav-item"><a class="nav-link" style="color: #fff;" href="https://autom8n.com/howtos"><strong>Howtos</strong></a></li>
-                            <li class="nav-item"><a class="nav-link" style="color: #fff;" href="https://autom8n.com/docs"><strong>Docs</strong></a></li>
+                            <li class="nav-item"><a class="nav-link" style="color: #fff;" href="https://autom8n.com/howtos" rel="noopener"><strong>Howtos</strong></a></li>
+                            <li class="nav-item"><a class="nav-link" style="color: #fff;" href="https://autom8n.com/docs" rel="noopener"><strong>Docs</strong></a></li>
                             <li class="nav-item"><a class="nav-link" style="color: #fff;" href="/contactus"><strong>Contact Us</strong></a></li>
                             
                               <!-- <li class="nav-item dropdown">
@@ -97,6 +162,15 @@
                         <div class="small text-white text-center">Copyright &copy; AUTOM8N 2022</div>
 
                     </div>
+                    <nav class="row mt-3" aria-label="Footer navigation">
+                        <div class="col-12 small text-white">
+                            <a class="text-white me-3" href="/">High Availability cPanel Cluster</a>
+                            <a class="text-white me-3" href="/autom8redis">Autom8Redis</a>
+                            <a class="text-white me-3" href="/faq">FAQ</a>
+                            <a class="text-white me-3" href="/contactus">Contact Us</a>
+                            <a class="text-white" href="https://github.com/AnoopAlias/AUTOM8N" rel="noopener">Open Source on GitHub</a>
+                        </div>
+                    </nav>
                 </div>
             </footer>
 

@@ -1,10 +1,39 @@
 {% extends 'home.html' %}
+
+{% block title %}Autom8Redis | Private Redis Cache for Every cPanel User - AUTOM8N{% endblock %}
+{% block meta_description %}Autom8Redis gives every cPanel user a private, secure Redis cache instance managed from cPanel, with per-plan memory limits and a Unix domain socket for WordPress acceleration.{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Autom8Redis",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "CentOS, CloudLinux, AlmaLinux",
+  "description": "Autom8Redis automates a private, secure Redis cache instance for each cPanel user, managed from the cPanel UI with per hosting plan memory limits.",
+  "url": "{{ canonical_url }}",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Included free with every Autom8n enterprise plan subscription"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Autom8n",
+    "url": "{{ site_url }}/"
+  }
+}
+</script>
+{% endblock %}
+
 {% block body %}
 
 <div class="container mt-5 mb-5">
            <div class="row mt-5">
               <div class="col-sm-6 mt-5">
-                  <img src="{{ url_for('static', filename='images/redisnew.png') }}" alt="Redis_Image" class="left">
+                  <img src="{{ url_for('static', filename='images/redisnew.png') }}" alt="Autom8Redis private Redis cache for cPanel hosting" class="left">
               </div>
               <div class="col-sm-6 center mt-5">
                   <h1 class="mt-5">Autom8Redis</h1>
@@ -14,26 +43,26 @@
                 <div class="border mt-5" style="background: #f2f2f2;">
 
 
-<h5 class="mt-5">What is Redis?</h5>
+<h2 class="h5 mt-5">What is Redis?</h2>
 
 <p class="para">Redis is an open-source (BSD licensed), in-memory data structure store, used as a database, cache, and message broker. Since it is in-memory it can be used as a cache backend for web applications to speed up the web application.
 
-For example, the popular CMS WordPress can use <link>https://wordpress.org/plugins/redis-cache/ </link> to speed up page render.</p>
+For example, the popular CMS WordPress can use the <a href="https://wordpress.org/plugins/redis-cache/" rel="noopener" target="_blank">Redis Object Cache plugin</a> to speed up page render.</p>
 
-<h5>What is the problem with a standard Redis instance setup in the cPanel server shared by all users?</h5>
+<h2 class="h5">What is the problem with a standard Redis instance setup in the cPanel server shared by all users?</h2>
 
 
 <p class="para">Standard Redis setup uses a single server instance shared by all web applications without password authentication. This is insecure as all data in the Redis server gets shared between all users and is not recommended in shared hosting
 
 </p>
 
-<h5>Autom8Redis</h5>
+<h2 class="h5">Autom8Redis</h2>
 
 <p class="para"><b>Autom8Redis</b> automates the start/stop of a <b>private Redis</b> instance for each user, which can be managed by the user from his cPanel UI. This <b>private Redis</b> instance is only available to the user using Unix Domain Socket under his home directory and is therefore secure
 
 This private Redis daemon will run under the user/group credentials and the max memory of this Redis instance can be set according to the cPanel hosting plan for the user</p>
 
-<h5>Please follow the steps listed below to install the plugin</h5>
+<h2 class="h5">Please follow the steps listed below to install the plugin</h2>
 
 <p class="para"><kbd class=""style="background-color: #666699">yum -y install https://github.com/AnoopAlias/AUTOM8N/raw/ndeploy4/nDeploy-release-centos-1.0-8.noarch.rpm<br>
 
@@ -63,28 +92,28 @@ pro: 128mb</kbd></p>
     <a class="btn btn-lg px-4 me-sm-3" style="color: white;background-color:#ff780b;border-color: #ff780b;" href="https://support.gnusys.net/order.php?step=1&productGroup=9">Subscribe Now</a>
 
 </div>
-<h5 class="mt-5">How to use Redis Cache with Wordpress and <b>Autom8Redis</b>?</h5>
-<h4><b>Step:1</b></h4>
+<h2 class="h5 mt-5">How to use Redis Cache with WordPress and <b>Autom8Redis</b>?</h2>
+<h3 class="h4"><b>Step:1</b></h3>
 <p  class="para"> Install <b>Redis Object Cache</b> Plugin and enable</p>
-<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin17.png') }}" alt="A descriptive text about the image" width="75%" height="75%"></div>
+<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin17.png') }}" alt="Redis Object Cache plugin installed in the WordPress plugins list" width="75%" height="75%" loading="lazy"></div>
 <p  class="para"> Upon enabling it will show <b>status : Not connected</b></p>
-<h4><b>Step:2</b></h4>
+<h3 class="h4"><b>Step:2</b></h3>
 <p  class="para"> Turn ON <b>Redis</b> from <b>Autom8Redis</b> plugin</p>
-<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin13.png') }}" alt="A descriptive text about the image" width="75%" height="75%"></div>
+<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin13.png') }}" alt="Autom8Redis Redis toggle enabled in cPanel" width="75%" height="75%" loading="lazy"></div>
 <p  class="para"> Copy the path to Redis socket</p>
-<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin14.png') }}" alt="A descriptive text about the image" width="75%" height="75%"></div>
-<h4><b>Step:3</b></h4>
+<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin14.png') }}" alt="Autom8Redis showing the Redis Unix socket path for the cPanel user" width="75%" height="75%" loading="lazy"></div>
+<h3 class="h4"><b>Step:3</b></h3>
 <p  class="para"> Add the following setting in <b>wp-config.php</b> file (Change the socket path to the one you copied)</p>
 <p  class="para"> <kbd  style="background-color: #666699">define( 'WP_REDIS_SCHEME', 'unix' );<br>
 define( 'WP_REDIS_PATH', '/home/automa8n/tmp/redis.sock' );<br>
 define( 'WP_REDIS_DATABASE', '0');</kbd></p>
-<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin15.png') }}" alt="A descriptive text about the image" width="75%" height="500px"></div>
+<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin15.png') }}" alt="WP_REDIS_SCHEME, WP_REDIS_PATH and WP_REDIS_DATABASE settings added to wp-config.php" width="75%" height="500px" loading="lazy"></div>
 
-<p class="para"> <b>Autom8nRedis</b> provide six database by dafault numbered 0,1,2,3,4,5. You can use any of these in the parameter WP_REDIS_DATABASE</p>
-<h4><b>Step:4</b></h4>
+<p class="para"> <b>Autom8Redis</b> provides six databases by default numbered 0,1,2,3,4,5. You can use any of these in the parameter WP_REDIS_DATABASE</p>
+<h3 class="h4"><b>Step:4</b></h3>
 <p class="para"> Enable Redis Object Cache </p>
-<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin16.png') }}" alt="A descriptive text about the image" width="75%" height="500px"></div>
-<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin11.png') }}" alt="A descriptive text about the image" width="75%" height="75%"></div>
+<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin16.png') }}" alt="Redis Object Cache plugin connected and caching status enabled" width="75%" height="500px" loading="lazy"></div>
+<div align="center" style="margin-bottom: 1rem;"><img src="{{ url_for('static', filename='images/plugin11.png') }}" alt="WordPress dashboard showing Redis cache hits and performance metrics" width="75%" height="75%" loading="lazy"></div>
 
 
         </div>
